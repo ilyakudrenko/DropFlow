@@ -1,0 +1,136 @@
+{
+  "name": "LE Drop Assistant - Analyze Drive Photos",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6b3e0e37-61cc-48c3-a55e-9c004146de3b",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "a86d4e4c-f785-4d36-93a4-9472fd5ca67d",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        500
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "command": "npm --prefix /Users/ilyakudrenko/Documents/DropFlow run analyze"
+      },
+      "id": "383a9281-b1d5-4a79-b3e8-32ca3d9b0215",
+      "name": "Run Analyze Worker",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        560,
+        400
+      ],
+      "notes": "Runs the TypeScript worker. It reads Drive photos, analyzes with AI_PROVIDER, prices items, avoids duplicate Item IDs, and appends Google Sheet rows."
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "Analyze run finished"
+            },
+            {
+              "name": "stdout",
+              "value": "={{ $json.stdout }}"
+            },
+            {
+              "name": "stderr",
+              "value": "={{ $json.stderr }}"
+            }
+          ],
+          "number": [
+            {
+              "name": "exitCode",
+              "value": "={{ $json.exitCode }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7d686cf5-552f-4d74-bc4c-695f07123802",
+      "name": "Run Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        840,
+        400
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Analyze Worker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Analyze Worker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Analyze Worker": {
+      "main": [
+        [
+          {
+            "node": "Run Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5e34d418-59a2-4562-bf0b-40e21ec90553",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "LE Drop Assistant",
+      "id": "le-drop-assistant"
+    }
+  ]
+}

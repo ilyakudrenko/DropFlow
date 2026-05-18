@@ -1,0 +1,26 @@
+{
+  "name": "le-drop-assistant",
+  "version": "0.1.0",
+  "description": "Internal AI copilot MVP for vintage clothing Shopify CSV preparation.",
+  "type": "module",
+  "scripts": {
+    "analyze": "tsx src/index.ts analyze",
+    "export-csv": "tsx src/index.ts export-csv",
+    "server": "tsx src/server.ts",
+    "build": "tsc",
+    "start": "node dist/src/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "csv-writer": "^1.6.0",
+    "dotenv": "^16.4.7",
+    "googleapis": "^144.0.0",
+    "openai": "^4.77.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

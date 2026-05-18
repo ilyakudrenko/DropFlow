@@ -1,0 +1,119 @@
+{
+  "name": "LE Drop Assistant - Export Approved Shopify CSV",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ee0d6f2e-ecc2-4d0e-a346-4567cd21dc22",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "command": "npm --prefix /Users/ilyakudrenko/Documents/DropFlow run export-csv"
+      },
+      "id": "272ee563-a8c7-4b13-b602-e58b5f1a10a58",
+      "name": "Run CSV Export Worker",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        560,
+        300
+      ],
+      "notes": "Reads approved Google Sheet rows and writes shopify-products.csv in the project folder. The Shopify API is not used."
+    },
+    {
+      "parameters": {
+        "filePath": "/Users/ilyakudrenko/Documents/DropFlow/shopify-products.csv"
+      },
+      "id": "ecdc8b86-1791-4aca-a5d2-f3639913f465",
+      "name": "Read Shopify CSV",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [
+        840,
+        300
+      ],
+      "notes": "Makes the generated CSV available as binary data inside n8n."
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "CSV export finished"
+            },
+            {
+              "name": "csvPath",
+              "value": "/Users/ilyakudrenko/Documents/DropFlow/shopify-products.csv"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1c41fa53-b553-4602-a861-0e18cc841318",
+      "name": "Export Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run CSV Export Worker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run CSV Export Worker": {
+      "main": [
+        [
+          {
+            "node": "Read Shopify CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Shopify CSV": {
+      "main": [
+        [
+          {
+            "node": "Export Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8d9f6e8d-36c7-46c7-b884-69d1cce81429",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "LE Drop Assistant",
+      "id": "le-drop-assistant"
+    }
+  ]
+}

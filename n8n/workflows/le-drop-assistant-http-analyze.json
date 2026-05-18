@@ -1,0 +1,70 @@
+{
+  "name": "LE Drop Assistant - HTTP Analyze",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "77fdf4a2-d0e2-44f6-ad7b-898d9f2a4ac6",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://app:3000/analyze",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer replace_with_a_long_random_secret"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 1800000
+        }
+      },
+      "id": "53a2d6bf-1cad-45a3-93da-4aafbe51051e",
+      "name": "Call Analyze API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        560,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Call Analyze API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1b7d4d7f-165e-4e4d-9386-6a7aa98452ec",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "LE Drop Assistant",
+      "id": "le-drop-assistant"
+    }
+  ]
+}
